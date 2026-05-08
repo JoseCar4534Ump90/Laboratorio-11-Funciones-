@@ -1,0 +1,44 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+// Prototipos
+void leerFecha(int &d, int &m, int &a);
+void LITERAL(int d, int m, int a);
+
+int main() {
+    int dia, mes, anio;
+    leerFecha(dia, mes, anio);
+    LITERAL(dia, mes, anio);
+    return 0;
+}
+
+void leerFecha(int &d, int &m, int &a) {
+    cout << "Ingrese dia, mes y anio (ej: 20 5 99): ";
+    cin >> d >> m >> a;
+}
+
+void LITERAL(int d, int m, int a) {
+    string nombreMes;
+    switch(m) {
+        case 1: nombreMes = "Enero"; break;
+        case 2: nombreMes = "Febrero"; break;
+        case 3: nombreMes = "Marzo"; break;
+        case 4: nombreMes = "Abril"; break;
+        case 5: nombreMes = "Mayo"; break;
+        case 6: nombreMes = "Junio"; break;
+        case 7: nombreMes = "Julio"; break;
+        case 8: nombreMes = "Agosto"; break;
+        case 9: nombreMes = "Septiembre"; break;
+        case 10: nombreMes = "Octubre"; break;
+        case 11: nombreMes = "Noviembre"; break;
+        case 12: nombreMes = "Diciembre"; break;
+        default: nombreMes = "Mes invalido";
+    }
+
+    // Ajuste simple para el año (asumiendo que 99 es 1999)
+    int anioCompleto = (a < 100) ? 1900 + a : a;
+
+    cout << d << " de " << nombreMes << " de " << anioCompleto << endl;
+}
