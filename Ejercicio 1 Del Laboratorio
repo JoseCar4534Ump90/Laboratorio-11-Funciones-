@@ -1,0 +1,32 @@
+#include <iostream>
+#include <cmath>
+
+using namespace std;
+
+// Prototipos
+void leerDatos(double &base, double &exponente);
+double POTEN(double x, double y);
+void mostrarResultado(double resultado);
+
+int main() {
+    double b, e;
+    leerDatos(b, e);
+    double res = POTEN(b, e);
+    mostrarResultado(res);
+    return 0;
+}
+
+void leerDatos(double &base, double &exponente) {
+    cout << "Ingrese la base: ";
+    cin >> base;
+    cout << "Ingrese el exponente: ";
+    cin >> exponente;
+}
+
+double POTEN(double x, double y) {
+    return pow(x, y);
+}
+
+void mostrarResultado(double resultado) {
+    cout << "El resultado de la potencia es: " << resultado << endl;
+}
