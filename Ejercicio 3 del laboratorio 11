@@ -1,0 +1,37 @@
+#include <iostream>
+#include <cmath>
+#include <iomanip> // Para configurar la salida de decimales
+
+using namespace std;
+
+// Prototipos
+void leerValores(double &R, int &n);
+double redondear(double R, int n);
+void mostrarRedondeo(double resultado, int n);
+
+int main() {
+    double R;
+    int n;
+    leerValores(R, n);
+    double resultado = redondear(R, n);
+    mostrarRedondeo(resultado, n);
+    return 0;
+}
+
+void leerValores(double &R, int &n) {
+    cout << "Ingrese el numero real (R): ";
+    cin >> R;
+    cout << "Ingrese la cantidad de decimales (n): ";
+    cin >> n;
+}
+
+double redondear(double R, int n) {
+    double factor = pow(10, n);
+    // floor(x + 0.5) es un truco clasico para redondear al entero mas cercano
+    return floor(R * factor + 0.5) / factor;
+}
+
+void mostrarRedondeo(double resultado, int n) {
+    // fixed y setprecision ayudan a que se vean los ceros si n es mayor que los decimales actuales
+    cout << "El numero redondeado es: " << fixed << setprecision(n) << resultado << endl;
+}
